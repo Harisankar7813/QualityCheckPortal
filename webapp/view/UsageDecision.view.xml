@@ -1,0 +1,125 @@
+<mvc:View
+    controllerName="NEW_QUALITY.controller.UsageDecision"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.ui.layout.form">
+    <tnt:ToolPage id="toolPage">
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Button icon="sap-icon://menu2" press="onSideNavButtonPress"/>
+                <Title text="Usage Decision"/>
+                <ToolbarSpacer/>
+                <Button text="Logout" press="onLogout" type="Transparent"/>
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation" expanded="false">
+                <tnt:NavigationList>
+                    <tnt:NavigationListItem text="Dashboard" icon="sap-icon://home" key="dashboard" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Inspection Lots" icon="sap-icon://inspection" key="inspection" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Result Recording" icon="sap-icon://record" key="results" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Usage Decision" icon="sap-icon://decision" key="usage" select="onNavigate"/>
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <Page title="Usage Decision Management">
+                <content>
+                    <VBox class="usageContent">
+                        <Panel headerText="Usage Decisions" class="usagePanel">
+                            <content>
+                                <Table id="usageTable" items="{usageModel>/ZHS_USAGE_DECISION}" mode="SingleSelect" selectionChange="onUsageSelection">
+                                    <headerToolbar>
+                                        <Toolbar>
+                                            <Title text="Usage Decision List"/>
+                                            <ToolbarSpacer/>
+                                            <Button text="Make Decision" icon="sap-icon://decision" press="onMakeDecision" type="Emphasized"/>
+                                            <Button text="Refresh" icon="sap-icon://refresh" press="onRefresh"/>
+                                        </Toolbar>
+                                    </headerToolbar>
+                                    <columns>
+                                        <Column>
+                                            <Text text="Inspection Lot"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Plant"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Selection Quantity"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Code Group"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Usage Code"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Valuation"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Quality Score"/>
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="{usageModel>prueflos}"/>
+                                                <Text text="{usageModel>vwerks}"/>
+                                                <Text text="{usageModel>vauswahlmg}"/>
+                                                <Text text="{usageModel>vcodegrp}"/>
+                                                <Text text="{usageModel>vcode}"/>
+                                                <ObjectStatus text="{usageModel>vbewertung}" state="{path: 'usageModel>vbewertung', formatter: '.formatValuationState'}"/>
+                                                <Text text="{usageModel>qkennzahl}"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </content>
+                        </Panel>
+                        
+                        <Panel headerText="Make Usage Decision" class="decisionFormPanel" visible="{/showDecisionForm}">
+                            <content>
+                                <f:SimpleForm layout="ResponsiveGridLayout" editable="true">
+                                    <f:content>
+                                        <Label text="Inspection Lot:"/>
+                                        <Input value="{/newDecision/InspectionLot}" placeholder="Enter Inspection Lot"/>
+                                        
+                                        <Label text="Plant:"/>
+                                        <Input value="{/newDecision/Plant}" placeholder="Enter Plant Code"/>
+                                        
+                                        <Label text="Selection Quantity:"/>
+                                        <Input value="{/newDecision/SelectionQuantity}" type="Number" placeholder="Enter Quantity"/>
+                                        
+                                        <Label text="Code Group:"/>
+                                        <Select selectedKey="{/newDecision/CodeGroup}">
+                                            <items>
+                                                <Item key="01" text="Group 01"/>
+                                                <Item key="02" text="Group 02"/>
+                                                <Item key="03" text="Group 03"/>
+                                            </items>
+                                        </Select>
+                                        
+                                        <Label text="Usage Decision:"/>
+                                        <Select selectedKey="{/newDecision/UsageCode}">
+                                            <items>
+                                                <Item key="A" text="Approved"/>
+                                                <Item key="R" text="Rejected"/>
+                                            </items>
+                                        </Select>
+                                        
+                                        <Label text="Follow-up Action:"/>
+                                        <Input value="{/newDecision/FollowUpAction}" placeholder="Enter follow-up action"/>
+                                        
+                                        <Button text="Save Decision" press="onSaveDecision" type="Emphasized"/>
+                                        <Button text="Cancel" press="onCancelDecision" type="Transparent"/>
+                                    </f:content>
+                                </f:SimpleForm>
+                            </content>
+                        </Panel>
+                    </VBox>
+                </content>
+            </Page>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

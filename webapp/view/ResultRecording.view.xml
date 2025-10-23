@@ -1,0 +1,119 @@
+<mvc:View
+    controllerName="NEW_QUALITY.controller.ResultRecording"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:f="sap.ui.layout.form">
+    <tnt:ToolPage id="toolPage">
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Button icon="sap-icon://menu2" press="onSideNavButtonPress"/>
+                <Title text="Result Recording"/>
+                <ToolbarSpacer/>
+                <Button text="Logout" press="onLogout" type="Transparent"/>
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation" expanded="false">
+                <tnt:NavigationList>
+                    <tnt:NavigationListItem text="Dashboard" icon="sap-icon://home" key="dashboard" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Inspection Lots" icon="sap-icon://inspection" key="inspection" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Result Recording" icon="sap-icon://record" key="results" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Usage Decision" icon="sap-icon://decision" key="usage" select="onNavigate"/>
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <Page title="Result Recording Management">
+                <content>
+                    <VBox class="resultContent">
+                        <Panel headerText="Inspection Results" class="resultPanel">
+                            <content>
+                                <Table id="resultTable" items="{resultModel>/ZHS_RESULT_RECORDING}" mode="SingleSelect" selectionChange="onResultSelection">
+                                    <headerToolbar>
+                                        <Toolbar>
+                                            <Title text="Result Recording List"/>
+                                            <ToolbarSpacer/>
+                                            <Button text="Add Result" icon="sap-icon://add" press="onAddResult" type="Emphasized"/>
+                                            <Button text="Refresh" icon="sap-icon://refresh" press="onRefresh"/>
+                                        </Toolbar>
+                                    </headerToolbar>
+                                    <columns>
+                                        <Column>
+                                            <Text text="Inspection Lot"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Characteristic"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Inspector"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Inspected Qty"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Defects Found"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Result Valuation"/>
+                                        </Column>
+                                        <Column>
+                                            <Text text="Status"/>
+                                        </Column>
+                                    </columns>
+                                    <items>
+                                        <ColumnListItem>
+                                            <cells>
+                                                <Text text="{resultModel>InspectionLot}"/>
+                                                <Text text="{resultModel>CharacteristicNumber}"/>
+                                                <Text text="{resultModel>Inspector}"/>
+                                                <Text text="{resultModel>InspectedQuantity}"/>
+                                                <Text text="{resultModel>DefectsFound}"/>
+                                                <ObjectStatus text="{resultModel>ResultValuation}" state="{path: 'resultModel>ResultValuation', formatter: '.formatResultState'}"/>
+                                                <Text text="{path: 'resultModel>RecordStatus', formatter: '.formatRecordStatus'}"/>
+                                            </cells>
+                                        </ColumnListItem>
+                                    </items>
+                                </Table>
+                            </content>
+                        </Panel>
+                        
+                        <Panel headerText="Record New Result" class="resultFormPanel" visible="{/showForm}">
+                            <content>
+                                <f:SimpleForm layout="ResponsiveGridLayout" editable="true">
+                                    <f:content>
+                                        <Label text="Inspection Lot:"/>
+                                        <Input value="{/newResult/InspectionLot}" placeholder="Enter Inspection Lot"/>
+                                        
+                                        <Label text="Characteristic Number:"/>
+                                        <Input value="{/newResult/CharacteristicNumber}" placeholder="Enter Characteristic"/>
+                                        
+                                        <Label text="Inspected Quantity:"/>
+                                        <Input value="{/newResult/InspectedQuantity}" type="Number" placeholder="Enter Quantity"/>
+                                        
+                                        <Label text="Defects Found:"/>
+                                        <Input value="{/newResult/DefectsFound}" type="Number" placeholder="Enter Defects"/>
+                                        
+                                        <Label text="Result Valuation:"/>
+                                        <Select selectedKey="{/newResult/ResultValuation}">
+                                            <items>
+                                                <Item key="A" text="Accepted"/>
+                                                <Item key="R" text="Rejected"/>
+                                            </items>
+                                        </Select>
+                                        
+                                        <Label text="Comments:"/>
+                                        <TextArea value="{/newResult/Comments}" placeholder="Enter comments"/>
+                                        
+                                        <Button text="Save Result" press="onSaveResult" type="Emphasized"/>
+                                        <Button text="Cancel" press="onCancelResult" type="Transparent"/>
+                                    </f:content>
+                                </f:SimpleForm>
+                            </content>
+                        </Panel>
+                    </VBox>
+                </content>
+            </Page>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="NEW_QUALITY.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+    <tnt:ToolPage id="toolPage">
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Button icon="sap-icon://menu2" press="onSideNavButtonPress"/>
+                <Title text="Quality Portal Dashboard"/>
+                <ToolbarSpacer/>
+                <Button text="Logout" press="onLogout" type="Transparent"/>
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation" expanded="false">
+                <tnt:NavigationList>
+                    <tnt:NavigationListItem text="Dashboard" icon="sap-icon://home" key="dashboard" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Inspection Lots" icon="sap-icon://inspection" key="inspection" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Result Recording" icon="sap-icon://record" key="results" select="onNavigate"/>
+                    <tnt:NavigationListItem text="Usage Decision" icon="sap-icon://decision" key="usage" select="onNavigate"/>
+                </tnt:NavigationList>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+        <tnt:mainContents>
+            <Page title="Quality Engineer Dashboard">
+                <content>
+                    <VBox class="dashboardContent">
+                        <Title text="Welcome to Quality Portal" level="H2" class="dashboardTitle"/>
+                        <TileContainer>
+                            <StandardTile title="Inspection Lots" info="Manage inspection lots" icon="sap-icon://inspection" press="onInspectionTilePress" class="dashboardTile"/>
+                            <StandardTile title="Result Recording" info="Record inspection results" icon="sap-icon://record" press="onResultTilePress" class="dashboardTile"/>
+                            <StandardTile title="Usage Decision" info="Make usage decisions" icon="sap-icon://decision" press="onUsageTilePress" class="dashboardTile"/>
+                        </TileContainer>
+                        <HBox justifyContent="Center" class="sapUiMediumMarginTop">
+                            <Button text="Inspection Lots" icon="sap-icon://inspection" press="onInspectionTilePress" type="Emphasized" class="sapUiSmallMarginEnd"/>
+                            <Button text="Result Recording" icon="sap-icon://record" press="onResultTilePress" type="Emphasized" class="sapUiSmallMarginEnd"/>
+                            <Button text="Usage Decision" icon="sap-icon://decision" press="onUsageTilePress" type="Emphasized"/>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Page>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

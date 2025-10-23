@@ -1,0 +1,102 @@
+/* Login Page Styles */
+.loginPage {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.loginContainer {
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+.loginPanel {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.loginForm {
+    padding: 2rem;
+    gap: 1rem;
+}
+
+.loginTitle {
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.loginLabel {
+    font-weight: 600;
+    color: #555;
+}
+
+.loginInput {
+    margin-bottom: 1rem;
+}
+
+.loginButton {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.loginMessage {
+    margin-top: 1rem;
+}
+
+/* Dashboard Styles */
+.dashboardContent {
+    padding: 2rem;
+}
+
+.dashboardTitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.dashboardTile {
+    margin: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.dashboardTile:hover {
+    transform: scale(1.05);
+}
+
+/* Content Panels */
+.inspectionContent,
+.resultContent,
+.usageContent {
+    padding: 1rem;
+}
+
+.inspectionPanel,
+.resultPanel,
+.usagePanel,
+.resultFormPanel,
+.decisionFormPanel {
+    margin-bottom: 1rem;
+}
+
+/* Table Styles */
+.sapMTable {
+    border-radius: 4px;
+}
+
+/* Form Styles */
+.sapUiSimpleForm {
+    padding: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .loginContainer {
+        padding: 1rem;
+    }
+    
+    .dashboardContent {
+        padding: 1rem;
+    }
+}

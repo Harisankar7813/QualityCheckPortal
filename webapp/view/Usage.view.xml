@@ -1,0 +1,47 @@
+<mvc:View
+    controllerName="NEW_QUALITY.controller.Usage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page title="Usage Decision">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Title text="Usage Decision Management" level="H2"/>
+                <Table items="{/decisions}">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Usage Decisions"/>
+                            <ToolbarSpacer/>
+                            <Button text="Back to Dashboard" press="onBackToDashboard"/>
+                        </Toolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column><Text text="Inspection Lot"/></Column>
+                        <Column><Text text="Lot Category"/></Column>
+                        <Column><Text text="Plant"/></Column>
+                        <Column><Text text="Selection Quantity"/></Column>
+                        <Column><Text text="Code Group"/></Column>
+                        <Column><Text text="Usage Code"/></Column>
+                        <Column><Text text="Valuation"/></Column>
+                        <Column><Text text="Follow-up Action"/></Column>
+                        <Column><Text text="Quality Score"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{prueflos}"/>
+                                <Text text="{kzart}"/>
+                                <Text text="{vwerks}"/>
+                                <Text text="{vauswahlmg}"/>
+                                <Text text="{vcodegrp}"/>
+                                <Text text="{vcode}"/>
+                                <ObjectStatus text="{vbewertung}" state="{path: 'vbewertung', formatter: '.formatValuation'}"/>
+                                <Text text="{vfolgeakti}"/>
+                                <Text text="{qkennzahl}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

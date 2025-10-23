@@ -1,0 +1,47 @@
+<mvc:View
+    controllerName="NEW_QUALITY.controller.Results"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page title="Result Recording">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Title text="Result Recording Management" level="H2"/>
+                <Table items="{/results}">
+                    <headerToolbar>
+                        <Toolbar>
+                            <Title text="Results List"/>
+                            <ToolbarSpacer/>
+                            <Button text="Back to Dashboard" press="onBackToDashboard"/>
+                        </Toolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column><Text text="Inspection Lot"/></Column>
+                        <Column><Text text="Characteristic Number"/></Column>
+                        <Column><Text text="Record Status"/></Column>
+                        <Column><Text text="Inspector"/></Column>
+                        <Column><Text text="Created On"/></Column>
+                        <Column><Text text="Inspection End Date"/></Column>
+                        <Column><Text text="Inspected Quantity"/></Column>
+                        <Column><Text text="Defects Found"/></Column>
+                        <Column><Text text="Result Valuation"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{InspectionLot}"/>
+                                <Text text="{CharacteristicNumber}"/>
+                                <Text text="{RecordStatus}"/>
+                                <Text text="{Inspector}"/>
+                                <Text text="{CreatedOn}"/>
+                                <Text text="{InspectionEndDate}"/>
+                                <Text text="{InspectedQuantity}"/>
+                                <Text text="{DefectsFound}"/>
+                                <ObjectStatus text="{ResultValuation}" state="{path: 'ResultValuation', formatter: '.formatValuation'}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

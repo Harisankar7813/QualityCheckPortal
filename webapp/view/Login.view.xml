@@ -1,0 +1,25 @@
+<mvc:View
+    controllerName="NEW_QUALITY.controller.Login"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page title="Quality Portal Login" class="loginPage">
+        <content>
+            <VBox alignItems="Center" justifyContent="Center" class="loginContainer">
+                <Panel width="400px" class="loginPanel">
+                    <content>
+                        <VBox class="loginForm">
+                            <Title text="Quality Engineer Login" level="H2" class="loginTitle"/>
+                            <Label text="Employee ID:" class="loginLabel"/>
+                            <Input id="employeeIdInput" value="{/employeeId}" placeholder="Enter Employee ID" class="loginInput"/>
+                            <Label text="Password:" class="loginLabel"/>
+                            <Input id="passwordInput" type="Password" value="{/password}" placeholder="Enter Password" class="loginInput"/>
+                            <Button text="Login" press="onLogin" type="Emphasized" class="loginButton"/>
+                            <MessageStrip id="loginMessage" visible="false" class="loginMessage"/>
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
